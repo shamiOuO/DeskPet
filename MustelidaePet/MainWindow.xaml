@@ -1,0 +1,49 @@
+﻿<Window x:Class="MustelidaePet.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DesktopErmine" 
+        Height="128" Width="128"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+    ShowInTaskbar="False"
+    UseLayoutRounding="True"
+    SnapsToDevicePixels="True"
+    ContextMenuOpening="Window_ContextMenuOpening">
+
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem x:Name="CompanionMenuItem" Header="陪牠一下">
+                <MenuItem x:Name="ToggleMovementMenuItem" Header="先乖乖待著" Click="ToggleMovementMenuItem_Click" />
+                <MenuItem x:Name="ToggleDigMenuItem" Header="先別亂鑽洞" Click="ToggleDigMenuItem_Click" />
+                <MenuItem x:Name="ToggleAutoSleepMenuItem" Header="先不要自己睡著" Click="ToggleAutoSleepMenuItem_Click" />
+                <MenuItem x:Name="ToggleSleepMenuItem" Header="去睡一下" Click="ToggleSleepMenuItem_Click" />
+            </MenuItem>
+            <MenuItem x:Name="PlayMenuItem" Header="跟牠玩">
+                <MenuItem Header="來跳一下" Click="ManualJumpMenuItem_Click" />
+                <MenuItem Header="去鑽一下（3 秒後回來）" Click="ManualDigMenuItem_Click" />
+                <MenuItem Header="快出來給我看" Click="ForceEmergeMenuItem_Click" />
+            </MenuItem>
+            <Separator />
+            <MenuItem x:Name="ExitMenuItem" Header="結束陪伴" Click="ExitMenuItem_Click" />
+        </ContextMenu>
+    </Window.ContextMenu>
+
+    <Grid>
+    <Rectangle Name="FerretDisplay" Width="128" Height="128" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True" RenderOptions.EdgeMode="Aliased">
+            <Rectangle.RenderTransform>
+                <ScaleTransform x:Name="MustelidaeScale" ScaleX="1" />
+            </Rectangle.RenderTransform>
+            <Rectangle.Fill>
+                <ImageBrush x:Name="MustelidaeBrush" 
+                            ImageSource="/image/Ferret Sprite Sheet.png" 
+                            Stretch="Fill" 
+                            AlignmentX="Left" AlignmentY="Top"
+                            Viewbox="0,64,32,32"
+                            ViewboxUnits="Absolute" 
+                            RenderOptions.BitmapScalingMode="NearestNeighbor" />
+            </Rectangle.Fill>
+        </Rectangle>
+    </Grid>
+</Window>
